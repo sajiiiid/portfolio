@@ -1,0 +1,14 @@
+<app-section-wrapper>
+  <h2>My Projects</h2>
+  @for (project of projects; track project.id) {
+    <div>
+      <h3>{{ project.title }}</h3>
+      <p>{{ project.description }}</p>
+      <p>Status: {{ project.status }}</p>
+      <p>Tech: {{ project.technologies.join(', ') }}</p>
+      @if(project.githubUrl) {
+        <p>GitHub: <a [href]="project.githubUrl" target="_blank">{{ project.githubUrl }}</a></p>
+      }
+    </div>
+  }
+</app-section-wrapper>

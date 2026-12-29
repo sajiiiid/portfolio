@@ -1,0 +1,18 @@
+<app-section-wrapper>
+  <h1>Hello, I'm {{ name }}</h1>
+  <p>I am a {{ tagline }}</p>
+  <img [src]="profileImageUrl" [alt]="name" height="200" width="200"/>
+  <p>Available: {{ available ? 'Yes' : 'No' }}</p>
+  <button (click)="toggles()">{{ available ? 'switch to Busy' : 'switch to Available' }}</button>
+  <input
+    type="text"
+    name="visitorName"
+    [(ngModel)]="visitorName"
+    placeholder="Enter your name"
+  />
+  <button (click)="visitorName = ''" [disabled]="visitorName === ''">clear</button>
+
+  @if(visitorName) {
+    <p>Welcome, {{ visitorName }}!</p>
+  }
+</app-section-wrapper>
