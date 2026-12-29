@@ -1,22 +1,13 @@
-import { Component, OnInit, Output, EventEmitter, inject } from '@angular/core';
-import { PortfolioData } from '../../core/services/portfolio-data';
+import { Component, Input } from '@angular/core';
 import { Project } from '../../shared/models/project.model';
 import { SectionWrapper } from '../../shared/components/section-wrapper/section-wrapper';
 
 @Component({
-  imports: [SectionWrapper, ],
   selector: 'app-project-card',
-  styleUrl: './project-card.css',
+  imports: [SectionWrapper], 
   templateUrl: './project-card.html',
+  styleUrl: './project-card.css',
 })
-export class ProjectCard implements OnInit {
-
-  @Output() projectCards = new EventEmitter<Project>();
-  
-  projects: Project[] = [];
-  portfolioData = inject(PortfolioData);
-
-  ngOnInit() {
-    this.projects = this.portfolioData.getProjects();
-  }
+export class ProjectCard {
+  @Input({ required: true }) project!: Project; 
 }
